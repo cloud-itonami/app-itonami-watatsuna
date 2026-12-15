@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-watatsuna-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiWatatsuna",
+  "ontologySha256": "89bfe90778d8908e91bd0a688e630b1171824ac8071fadb81c468575f698f0e7",
+  "ontologyMetadataSha256": "522952071c6ac4930f96f745a11841943bede0be28cc56d951f1b1db905f7d99",
+  "sdkTreeSha256": "8dc600d4cb529fb4ffe5cc9d78cfd4c2e4f630257473aa18fb348964f213cf4c",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "2f05f53fd20284e9b729f189409ebd24dca5177a5022165f9ebcbd1f49d60df2"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "49b9e7c474b8a4bc68780b6a3c884dd0622e5b11ee5cdf04de1825b27bca4405"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "7c599aa323dbbf58bf3da82d190c80d826903c080adf430ca9a25eff01b56592"
+    },
+    {
+      "path": "sdk/ontology/actions/approveResiliencePlan.ts",
+      "sha256": "93c69899e5c8b7ac7b724ccbad6cf8cb8743754a4cddb30619690548ebbc23f1"
+    },
+    {
+      "path": "sdk/ontology/actions/computeChokepointFragility.ts",
+      "sha256": "19691f04b60c4ee4c6adca9c9195ced4bd4a6dabe252e7eae7e2b8d559f99c4e"
+    },
+    {
+      "path": "sdk/ontology/actions/draftResiliencePlan.ts",
+      "sha256": "a90ef742719e0455c904b27e40c68b0475fcaf882c6450ec0480a359e3a76da2"
+    },
+    {
+      "path": "sdk/ontology/actions/flagSegmentFault.ts",
+      "sha256": "5dc1549902919c104a5ff0b49a516d43a4391da36f3a799b20544d0ba262a20d"
+    },
+    {
+      "path": "sdk/ontology/actions/registerCableSystem.ts",
+      "sha256": "9301d57bc76cc414cbf385732b9e5dcdc3e16aa55410d260f9262f0a9bb474de"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "5b9652deba933ffec5b88b1cbb14672277d80b58c4a13f3bcc64b0f8c5896c04"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "b10483a40157da3bce14ba732e8f3a4d6993fbdd14388c4200a6cceb4be56bd8"
+    },
+    {
+      "path": "sdk/ontology/objects/CableSegment.ts",
+      "sha256": "6b7ed306e4598682c8c562fa5fd1019c3a7efd310b33db84b2fff29d582a9ba7"
+    },
+    {
+      "path": "sdk/ontology/objects/CableSystem.ts",
+      "sha256": "602c25147d739d18dbcc2bcfd28beefb59797d7107cafd64f5c605d6c4b53a08"
+    },
+    {
+      "path": "sdk/ontology/objects/ChokepointAssessment.ts",
+      "sha256": "0c4822eead4df4c47d0d4842fab9e0115b47ae8c0aaaee585b612ffb316128c8"
+    },
+    {
+      "path": "sdk/ontology/objects/FaultBulletin.ts",
+      "sha256": "361efbf18af69d37799ca2b3349aebe7c2434db31900a39955929aa94d3ef683"
+    },
+    {
+      "path": "sdk/ontology/objects/LandingStation.ts",
+      "sha256": "9b97b7915e3b88928639b36867eacda808d2c98a987f2097090ad866d8dcbfa8"
+    },
+    {
+      "path": "sdk/ontology/objects/ResiliencePlan.ts",
+      "sha256": "dc77ac516250f8e97d8416f0b9ec31e3009e6df196e2413aeb75358aa1569b0f"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
