@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-watatsuna under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objCableSystem = defineObject({
   apiName: "CableSystem",
   displayName: "Cable System",
   pluralDisplayName: "Cable Systems",
-  description: "A submarine cable system comprising one or more segments connecting landing stations across jurisdictions.",
+  description: "A submarine cable system comprising one or more segments connecting landing stations across oceanic routes.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -95,11 +139,14 @@ export const objCableSystem = defineObject({
     commissionYear: int(),
     designCapacityGbps: dbl(),
     isActive: bool(),
-    lastSurveyTimestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    lastUpdated: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -120,11 +167,14 @@ export const objLandingStation = defineObject({
     latitude: dbl(),
     longitude: dbl(),
     isRedundant: bool(),
-    commissionTimestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    commissionDate: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -134,7 +184,7 @@ export const objCableSegment = defineObject({
   apiName: "CableSegment",
   displayName: "Cable Segment",
   pluralDisplayName: "Cable Segments",
-  description: "A single physical span of submarine fiber between two landing stations within a cable system.",
+  description: "An individual physical span of submarine cable between two landing stations or intermediate repeaters.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -142,13 +192,16 @@ export const objCableSegment = defineObject({
     entityId: str(),
     segmentLengthKm: dbl(),
     fiberPairs: int(),
-    repairCount: int(),
-    isChokepoint: bool(),
-    lastRepairTimestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    installYear: int(),
+    isSpared: bool(),
+    lastSurveyDate: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -158,21 +211,24 @@ export const objFaultBulletin = defineObject({
   apiName: "FaultBulletin",
   displayName: "Fault Bulletin",
   pluralDisplayName: "Fault Bulletins",
-  description: "An observed or reported fault event on a submarine cable segment, including severity and estimated restoration time.",
+  description: "A reported fault or outage event on a cable segment, tracked from detection through repair.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     faultType: str(),
-    severityLevel: int(),
-    estimatedRestorationDays: int(),
-    isConfirmed: bool(),
-    reportedTimestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    detectedAt: ts(),
+    estimatedRepairHours: int(),
+    isResolved: bool(),
+    severityLevel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -182,7 +238,7 @@ export const objChokepointAssessment = defineObject({
   apiName: "ChokepointAssessment",
   displayName: "Chokepoint Assessment",
   pluralDisplayName: "Chokepoint Assessments",
-  description: "An analytical assessment of a maritime chokepoint's fragility based on cable concentration, fault history, and geopolitical exposure.",
+  description: "An analytical evaluation of a maritime chokepoint's fragility based on cable concentration and redundancy.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -191,12 +247,15 @@ export const objChokepointAssessment = defineObject({
     chokepointName: str(),
     fragilityScore: dbl(),
     cableCount: int(),
-    totalCapacityGbps: dbl(),
-    assessmentTimestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    redundancyRatio: dbl(),
+    assessmentDate: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -206,21 +265,23 @@ export const objResiliencePlan = defineObject({
   apiName: "ResiliencePlan",
   displayName: "Resilience Plan",
   pluralDisplayName: "Resilience Plans",
-  description: "A proposed plan to improve network robustness — adding diverse routes, pre-staging repair ships, or accelerating restoration.",
+  description: "A proposed mitigation or hardening plan for a cable system or chokepoint to improve network survivability.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     planTitle: str(),
-    targetChokepoint: str(),
+    proposedMitigation: str(),
     estimatedCostUsd: dbl(),
-    isApproved: bool(),
-    createdTimestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    status: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -231,18 +292,18 @@ export const linkHasCableSegment = defineLink({
   one: {
     object: objCableSystem,
     metadata: {
-      apiName: "childSegments",
-      displayName: "childSegments",
-      pluralDisplayName: "childSegments",
+      apiName: "childRecords",
+      displayName: "childRecords",
+      pluralDisplayName: "childRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objCableSegment,
     metadata: {
-      apiName: "parentSystem",
-      displayName: "parentSystem",
-      pluralDisplayName: "parentSystem",
+      apiName: "parentRecord",
+      displayName: "parentRecord",
+      pluralDisplayName: "parentRecord",
       visibility: "NORMAL",
     },
   },
@@ -254,64 +315,64 @@ export const linkTerminatesAtStation = defineLink({
   one: {
     object: objCableSegment,
     metadata: {
-      apiName: "childStations",
-      displayName: "childStations",
-      pluralDisplayName: "childStations",
+      apiName: "childRecords",
+      displayName: "childRecords",
+      pluralDisplayName: "childRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objLandingStation,
     metadata: {
-      apiName: "parentSegment",
-      displayName: "parentSegment",
-      pluralDisplayName: "parentSegment",
+      apiName: "parentRecord",
+      displayName: "parentRecord",
+      pluralDisplayName: "parentRecord",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkReportsFaultOn = defineLink({
-  apiName: "reportsFaultOn",
+export const linkReportsFaultOnSegment = defineLink({
+  apiName: "reportsFaultOnSegment",
   one: {
     object: objFaultBulletin,
     metadata: {
-      apiName: "childFaults",
-      displayName: "childFaults",
-      pluralDisplayName: "childFaults",
+      apiName: "childRecords",
+      displayName: "childRecords",
+      pluralDisplayName: "childRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objCableSegment,
     metadata: {
-      apiName: "parentSegment",
-      displayName: "parentSegment",
-      pluralDisplayName: "parentSegment",
+      apiName: "parentRecordRef3",
+      displayName: "parentRecordRef3",
+      pluralDisplayName: "parentRecordRef3",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkAssessesChokepoint = defineLink({
-  apiName: "assessesChokepoint",
+export const linkEvaluatesChokepoint = defineLink({
+  apiName: "evaluatesChokepoint",
   one: {
     object: objChokepointAssessment,
     metadata: {
-      apiName: "childAssessments",
-      displayName: "childAssessments",
-      pluralDisplayName: "childAssessments",
+      apiName: "childRecords",
+      displayName: "childRecords",
+      pluralDisplayName: "childRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objCableSystem,
     metadata: {
-      apiName: "parentSystem",
-      displayName: "parentSystem",
-      pluralDisplayName: "parentSystem",
+      apiName: "parentRecord",
+      displayName: "parentRecord",
+      pluralDisplayName: "parentRecord",
       visibility: "NORMAL",
     },
   },
@@ -323,29 +384,75 @@ export const linkAddressesChokepoint = defineLink({
   one: {
     object: objResiliencePlan,
     metadata: {
-      apiName: "childPlans",
-      displayName: "childPlans",
-      pluralDisplayName: "childPlans",
+      apiName: "childRecords",
+      displayName: "childRecords",
+      pluralDisplayName: "childRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objChokepointAssessment,
     metadata: {
-      apiName: "parentAssessment",
-      displayName: "parentAssessment",
-      pluralDisplayName: "parentAssessment",
+      apiName: "parentRecord",
+      displayName: "parentRecord",
+      pluralDisplayName: "parentRecord",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "watatsunaCableNetworkToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "watatsunaCableNetworkGovernedRecords",
+      displayName: "watatsunaCableNetworkGovernedRecords",
+      pluralDisplayName: "watatsunaCableNetworkGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCableSystem,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "watatsunaCableNetworkToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "watatsunaCableNetworkDomainItems",
+      displayName: "watatsunaCableNetworkDomainItems",
+      pluralDisplayName: "watatsunaCableNetworkDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCableSystem,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionRegisterCableSystem = defineCreateObjectAction({
   objectType: objCableSystem,
   apiName: "register-cable-system",
   displayName: "Register Cable System",
-  description: "Create a new cable system record from ingested Telegeography or consortium data.",
+  description: "Create a new cable system record with operator, capacity, and commissioning details.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -364,13 +471,13 @@ export const actionFlagSegmentFault = defineCreateObjectAction({
   objectType: objFaultBulletin,
   apiName: "flag-segment-fault",
   displayName: "Flag Segment Fault",
-  description: "Record a new fault bulletin against a cable segment based on observed or reported outage data.",
+  description: "Record a newly detected fault on a cable segment with type, severity, and detection timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     faultType: reqStr(),
-    severityLevel: reqInt(),
-    estimatedRestorationDays: reqInt(),
+    detectedAt: reqTs(),
+    estimatedRepairHours: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -383,7 +490,7 @@ export const actionComputeChokepointFragility = defineCreateObjectAction({
   objectType: objChokepointAssessment,
   apiName: "compute-chokepoint-fragility",
   displayName: "Compute Chokepoint Fragility",
-  description: "Recompute the fragility score for a maritime chokepoint based on current cable concentration and fault history.",
+  description: "Recalculate the fragility score for a chokepoint based on current cable concentration and redundancy data.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -402,12 +509,12 @@ export const actionDraftResiliencePlan = defineCreateObjectAction({
   objectType: objResiliencePlan,
   apiName: "draft-resilience-plan",
   displayName: "Draft Resilience Plan",
-  description: "Generate a proposed resilience plan targeting a specific chokepoint assessment.",
+  description: "Create a new draft resilience plan targeting a specific chokepoint assessment.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     planTitle: reqStr(),
-    targetChokepoint: reqStr(),
+    proposedMitigation: reqStr(),
     estimatedCostUsd: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
@@ -421,12 +528,12 @@ export const actionApproveResiliencePlan = defineCreateObjectAction({
   objectType: objResiliencePlan,
   apiName: "approve-resilience-plan",
   displayName: "Approve Resilience Plan",
-  description: "Mark a resilience plan as approved for execution by the watatsumi actor.",
+  description: "Transition a draft resilience plan to approved status for execution.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     planTitle: reqStr(),
-    targetChokepoint: reqStr(),
+    proposedMitigation: reqStr(),
     estimatedCostUsd: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),

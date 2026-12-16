@@ -2,115 +2,135 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.watatsunasubmarinecablenetwork.ontology
+(ontology cloud.itonami.watatsunacablenetwork.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-watatsuna")
-  (:iri-base "https://itonami.cloud/ns/watatsuna-submarine-cable-network#")
+  (:iri-base "https://itonami.cloud/ns/watatsuna-cable-network#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :watatsuna-submarine-cable-network/CableSystem
+  (class :watatsuna-cable-network/CableSystem
     (:extends [:kotoba/Resource])
-    (:implements [:watatsuna-submarine-cable-network/DomainGovernedArtifact])
-    (:primary-key :watatsuna-submarine-cable-network/entityId)
-    (:required [:watatsuna-submarine-cable-network/entityId :watatsuna-submarine-cable-network/systemName :watatsuna-submarine-cable-network/operatorEntity :watatsuna-submarine-cable-network/commissionYear :watatsuna-submarine-cable-network/designCapacityGbps :watatsuna-submarine-cable-network/isActive :watatsuna-submarine-cable-network/lastSurveyTimestamp])
-    (:invariant "A CableSystem must have at least one CableSegment; segments cannot exist without a parent system.")
-    (:meaning "Aggregate root for a cable system and its constituent segments"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :watatsuna-cable-network/entityId)
+    (:required [:watatsuna-cable-network/entityId :watatsuna-cable-network/systemName :watatsuna-cable-network/operatorEntity :watatsuna-cable-network/commissionYear :watatsuna-cable-network/designCapacityGbps :watatsuna-cable-network/isActive :watatsuna-cable-network/lastUpdated])
+    (:invariant "A CableSystem must have at least one CableSegment; every CableSegment belongs to exactly one CableSystem.")
+    (:meaning "Aggregate root governing cable systems and their constituent segments"))
 
-  (class :watatsuna-submarine-cable-network/LandingStation
+  (class :watatsuna-cable-network/LandingStation
     (:extends [:kotoba/Resource])
-    (:implements [:watatsuna-submarine-cable-network/DomainGovernedArtifact])
-    (:primary-key :watatsuna-submarine-cable-network/entityId)
-    (:required [:watatsuna-submarine-cable-network/entityId :watatsuna-submarine-cable-network/stationName :watatsuna-submarine-cable-network/countryCode :watatsuna-submarine-cable-network/latitude :watatsuna-submarine-cable-network/longitude :watatsuna-submarine-cable-network/isRedundant :watatsuna-submarine-cable-network/commissionTimestamp])
-    (:invariant "FaultBulletin entries are immutable once created; severityLevel must be in range 1–5.")
-    (:meaning "Append-only log of fault bulletins linked to segments"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :watatsuna-cable-network/entityId)
+    (:required [:watatsuna-cable-network/entityId :watatsuna-cable-network/stationName :watatsuna-cable-network/countryCode :watatsuna-cable-network/latitude :watatsuna-cable-network/longitude :watatsuna-cable-network/isRedundant :watatsuna-cable-network/commissionDate])
+    (:invariant "A FaultBulletin transitions detected → triaged → repair-in-progress → resolved; isResolved is true only in the resolved state.")
+    (:meaning "State machine governing fault bulletin progression from detection to resolution"))
 
-  (class :watatsuna-submarine-cable-network/CableSegment
+  (class :watatsuna-cable-network/CableSegment
     (:extends [:kotoba/Resource])
-    (:implements [:watatsuna-submarine-cable-network/DomainGovernedArtifact])
-    (:primary-key :watatsuna-submarine-cable-network/entityId)
-    (:required [:watatsuna-submarine-cable-network/entityId :watatsuna-submarine-cable-network/segmentLengthKm :watatsuna-submarine-cable-network/fiberPairs :watatsuna-submarine-cable-network/repairCount :watatsuna-submarine-cable-network/isChokepoint :watatsuna-submarine-cable-network/lastRepairTimestamp])
-    (:invariant "fragilityScore is always in [0, 100]; cableCount must be >= 0.")
-    (:meaning "Analytical model computing fragility scores from network topology"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :watatsuna-cable-network/entityId)
+    (:required [:watatsuna-cable-network/entityId :watatsuna-cable-network/segmentLengthKm :watatsuna-cable-network/fiberPairs :watatsuna-cable-network/installYear :watatsuna-cable-network/isSpared :watatsuna-cable-network/lastSurveyDate])
+    (:invariant "fragilityScore must be in [0, 100] and monotonically decrease as redundancyRatio increases.")
+    (:meaning "Analytical invariant ensuring fragility scores reflect actual network topology"))
 
-  (class :watatsuna-submarine-cable-network/FaultBulletin
+  (class :watatsuna-cable-network/FaultBulletin
     (:extends [:kotoba/Resource])
-    (:implements [:watatsuna-submarine-cable-network/DomainGovernedArtifact])
-    (:primary-key :watatsuna-submarine-cable-network/entityId)
-    (:required [:watatsuna-submarine-cable-network/entityId :watatsuna-submarine-cable-network/faultType :watatsuna-submarine-cable-network/severityLevel :watatsuna-submarine-cable-network/estimatedRestorationDays :watatsuna-submarine-cable-network/isConfirmed :watatsuna-submarine-cable-network/reportedTimestamp])
-    (:invariant "isApproved can only transition from false to true; approved plans are immutable.")
-    (:meaning "State machine governing plan creation, review, and approval"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :watatsuna-cable-network/entityId)
+    (:required [:watatsuna-cable-network/entityId :watatsuna-cable-network/faultType :watatsuna-cable-network/detectedAt :watatsuna-cable-network/estimatedRepairHours :watatsuna-cable-network/isResolved :watatsuna-cable-network/severityLevel])
+    (:invariant "A ResiliencePlan cannot transition to approved unless its linked ChokepointAssessment has a fragilityScore above the approval threshold.")
+    (:meaning "Approval workflow invariant for resilience plans"))
 
-  (class :watatsuna-submarine-cable-network/ChokepointAssessment
+  (class :watatsuna-cable-network/ChokepointAssessment
     (:extends [:kotoba/Resource])
-    (:implements [:watatsuna-submarine-cable-network/DomainGovernedArtifact])
-    (:primary-key :watatsuna-submarine-cable-network/entityId)
-    (:required [:watatsuna-submarine-cable-network/entityId :watatsuna-submarine-cable-network/chokepointName :watatsuna-submarine-cable-network/fragilityScore :watatsuna-submarine-cable-network/cableCount :watatsuna-submarine-cable-network/totalCapacityGbps :watatsuna-submarine-cable-network/assessmentTimestamp])
-    (:invariant "latitude must be in [-90, 90]; longitude must be in [-180, 180]; countryCode must be a valid ISO 3166-1 alpha-2 code.")
-    (:meaning "Registry of physical landing stations with geographic coordinates"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :watatsuna-cable-network/entityId)
+    (:required [:watatsuna-cable-network/entityId :watatsuna-cable-network/chokepointName :watatsuna-cable-network/fragilityScore :watatsuna-cable-network/cableCount :watatsuna-cable-network/redundancyRatio :watatsuna-cable-network/assessmentDate])
+    (:invariant "latitude must be in [-90, 90] and longitude must be in [-180, 180].")
+    (:meaning "Geospatial invariant for landing station coordinates"))
 
-  (class :watatsuna-submarine-cable-network/ResiliencePlan
+  (class :watatsuna-cable-network/ResiliencePlan
     (:extends [:kotoba/Resource])
-    (:implements [:watatsuna-submarine-cable-network/DomainGovernedArtifact])
-    (:primary-key :watatsuna-submarine-cable-network/entityId)
-    (:required [:watatsuna-submarine-cable-network/entityId :watatsuna-submarine-cable-network/planTitle :watatsuna-submarine-cable-network/targetChokepoint :watatsuna-submarine-cable-network/estimatedCostUsd :watatsuna-submarine-cable-network/isApproved :watatsuna-submarine-cable-network/createdTimestamp])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :watatsuna-cable-network/entityId)
+    (:required [:watatsuna-cable-network/entityId :watatsuna-cable-network/planTitle :watatsuna-cable-network/proposedMitigation :watatsuna-cable-network/estimatedCostUsd :watatsuna-cable-network/status])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A proposed plan to improve network robustness — adding diverse routes, pre-staging repair ships, or accelerating restoration."))
+    (:meaning "A proposed mitigation or hardening plan for a cable system or chokepoint to improve network survivability."))
 
-  (relation :watatsuna-submarine-cable-network/hasCableSegment
-    (:from :watatsuna-submarine-cable-network/CableSystem)
-    (:to :watatsuna-submarine-cable-network/CableSegment)
-    (:foreign-key :watatsuna-submarine-cable-network/entityId))
+  (relation :watatsuna-cable-network/hasCableSegment
+    (:from :watatsuna-cable-network/CableSystem)
+    (:to :watatsuna-cable-network/CableSegment)
+    (:foreign-key :watatsuna-cable-network/entityId))
 
-  (relation :watatsuna-submarine-cable-network/terminatesAtStation
-    (:from :watatsuna-submarine-cable-network/CableSegment)
-    (:to :watatsuna-submarine-cable-network/LandingStation)
-    (:foreign-key :watatsuna-submarine-cable-network/entityId))
+  (relation :watatsuna-cable-network/terminatesAtStation
+    (:from :watatsuna-cable-network/CableSegment)
+    (:to :watatsuna-cable-network/LandingStation)
+    (:foreign-key :watatsuna-cable-network/entityId))
 
-  (relation :watatsuna-submarine-cable-network/reportsFaultOn
-    (:from :watatsuna-submarine-cable-network/FaultBulletin)
-    (:to :watatsuna-submarine-cable-network/CableSegment)
-    (:foreign-key :watatsuna-submarine-cable-network/entityId))
+  (relation :watatsuna-cable-network/reportsFaultOnSegment
+    (:from :watatsuna-cable-network/FaultBulletin)
+    (:to :watatsuna-cable-network/CableSegment)
+    (:foreign-key :watatsuna-cable-network/entityId))
 
-  (relation :watatsuna-submarine-cable-network/assessesChokepoint
-    (:from :watatsuna-submarine-cable-network/ChokepointAssessment)
-    (:to :watatsuna-submarine-cable-network/CableSystem)
-    (:foreign-key :watatsuna-submarine-cable-network/entityId))
+  (relation :watatsuna-cable-network/evaluatesChokepoint
+    (:from :watatsuna-cable-network/ChokepointAssessment)
+    (:to :watatsuna-cable-network/CableSystem)
+    (:foreign-key :watatsuna-cable-network/entityId))
 
-  (relation :watatsuna-submarine-cable-network/addressesChokepoint
-    (:from :watatsuna-submarine-cable-network/ResiliencePlan)
-    (:to :watatsuna-submarine-cable-network/ChokepointAssessment)
-    (:foreign-key :watatsuna-submarine-cable-network/entityId))
+  (relation :watatsuna-cable-network/addressesChokepoint
+    (:from :watatsuna-cable-network/ResiliencePlan)
+    (:to :watatsuna-cable-network/ChokepointAssessment)
+    (:foreign-key :watatsuna-cable-network/entityId))
 
-  (action :watatsuna-submarine-cable-network/register-cable-system
-    (:target :watatsuna-submarine-cable-network/CableSystem)
+  (cross-relation :watatsuna-cable-network/watatsunaCableNetworkToRepositoryAnchor
+    (:from :watatsuna-cable-network/CableSystem)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :watatsuna-cable-network/repositoryAnchorId))
+
+  (cross-relation :watatsuna-cable-network/watatsunaCableNetworkToCanonicalParent
+    (:from :watatsuna-cable-network/CableSystem)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :watatsuna-cable-network/canonicalTargetId))
+
+  (action :watatsuna-cable-network/register-cable-system
+    (:target :watatsuna-cable-network/CableSystem)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Create a new cable system record from ingested Telegeography or consortium data."))
+    (:meaning "Create a new cable system record with operator, capacity, and commissioning details."))
 
-  (action :watatsuna-submarine-cable-network/flag-segment-fault
-    (:target :watatsuna-submarine-cable-network/FaultBulletin)
+  (action :watatsuna-cable-network/flag-segment-fault
+    (:target :watatsuna-cable-network/FaultBulletin)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Record a new fault bulletin against a cable segment based on observed or reported outage data."))
+    (:meaning "Record a newly detected fault on a cable segment with type, severity, and detection timestamp."))
 
-  (action :watatsuna-submarine-cable-network/compute-chokepoint-fragility
-    (:target :watatsuna-submarine-cable-network/ChokepointAssessment)
+  (action :watatsuna-cable-network/compute-chokepoint-fragility
+    (:target :watatsuna-cable-network/ChokepointAssessment)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Recompute the fragility score for a maritime chokepoint based on current cable concentration and fault history."))
+    (:meaning "Recalculate the fragility score for a chokepoint based on current cable concentration and redundancy data."))
 
-  (action :watatsuna-submarine-cable-network/draft-resilience-plan
-    (:target :watatsuna-submarine-cable-network/ResiliencePlan)
+  (action :watatsuna-cable-network/draft-resilience-plan
+    (:target :watatsuna-cable-network/ResiliencePlan)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Generate a proposed resilience plan targeting a specific chokepoint assessment."))
+    (:meaning "Create a new draft resilience plan targeting a specific chokepoint assessment."))
 
-  (action :watatsuna-submarine-cable-network/approve-resilience-plan
-    (:target :watatsuna-submarine-cable-network/ResiliencePlan)
+  (action :watatsuna-cable-network/approve-resilience-plan
+    (:target :watatsuna-cable-network/ResiliencePlan)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Mark a resilience plan as approved for execution by the watatsumi actor."))
+    (:meaning "Transition a draft resilience plan to approved status for execution."))
 
 )

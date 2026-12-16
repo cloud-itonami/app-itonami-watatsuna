@@ -11,8 +11,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace computeChokepointFragility {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    assessmentTimestamp: {
-      displayName: 'AssessmentTimestamp';
+    assessmentDate: {
+      displayName: 'AssessmentDate';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
@@ -22,6 +22,12 @@ export namespace computeChokepointFragility {
       multiplicity: false;
       nullable: false;
       type: 'integer';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     chokepointName: {
       displayName: 'ChokepointName';
@@ -65,11 +71,23 @@ export namespace computeChokepointFragility {
       nullable: false;
       type: 'string';
     };
-    totalCapacityGbps: {
-      displayName: 'TotalCapacityGbps';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    redundancyRatio: {
+      displayName: 'RedundancyRatio';
       multiplicity: false;
       nullable: true;
       type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +104,14 @@ export namespace computeChokepointFragility {
   };
 
   /**
-   * Recompute the fragility score for a maritime chokepoint based on current cable concentration and fault history.
+   * Recalculate the fragility score for a chokepoint based on current cable concentration and redundancy data.
    */
   export interface Params {
-    readonly assessmentTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly assessmentDate?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly cableCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly chokepointName: ActionParam.PrimitiveType<'string'>;
 
@@ -107,7 +127,11 @@ export namespace computeChokepointFragility {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly totalCapacityGbps?: ActionParam.PrimitiveType<'double'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly redundancyRatio?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace computeChokepointFragility {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Recompute the fragility score for a maritime chokepoint based on current cable concentration and fault history.
+     * Recalculate the fragility score for a chokepoint based on current cable concentration and redundancy data.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: computeChokepointFragility.Params,
@@ -132,14 +156,15 @@ export namespace computeChokepointFragility {
 }
 
 /**
- * Recompute the fragility score for a maritime chokepoint based on current cable concentration and fault history.
+ * Recalculate the fragility score for a chokepoint based on current cable concentration and redundancy data.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [assessmentTimestamp]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [assessmentDate]
  * @param {ActionParam.PrimitiveType<"integer">} cableCount
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} chokepointName
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
@@ -147,14 +172,16 @@ export namespace computeChokepointFragility {
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"double">} fragilityScore
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} [totalCapacityGbps]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} [redundancyRatio]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface computeChokepointFragility extends ActionDefinition<computeChokepointFragility.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'computeChokepointFragility';
-    description: 'Recompute the fragility score for a maritime chokepoint based on current cable concentration and fault history.';
+    description: 'Recalculate the fragility score for a chokepoint based on current cable concentration and redundancy data.';
     displayName: 'Compute Chokepoint Fragility';
     modifiedEntities: {
       ChokepointAssessment: {

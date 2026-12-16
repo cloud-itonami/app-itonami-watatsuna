@@ -11,16 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace approveResiliencePlan {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
-    };
-    createdTimestamp: {
-      displayName: 'CreatedTimestamp';
-      multiplicity: false;
-      nullable: true;
       type: 'timestamp';
     };
     egressPermitted: {
@@ -53,11 +53,11 @@ export namespace approveResiliencePlan {
       nullable: false;
       type: 'string';
     };
-    isApproved: {
-      displayName: 'IsApproved';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     planTitle: {
       displayName: 'PlanTitle';
@@ -65,10 +65,22 @@ export namespace approveResiliencePlan {
       nullable: false;
       type: 'string';
     };
-    targetChokepoint: {
-      displayName: 'TargetChokepoint';
+    proposedMitigation: {
+      displayName: 'ProposedMitigation';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    status: {
+      displayName: 'Status';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,12 +98,12 @@ export namespace approveResiliencePlan {
   };
 
   /**
-   * Mark a resilience plan as approved for execution by the watatsumi actor.
+   * Transition a draft resilience plan to approved status for execution.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly createdTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -103,11 +115,15 @@ export namespace approveResiliencePlan {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly planTitle: ActionParam.PrimitiveType<'string'>;
 
-    readonly targetChokepoint: ActionParam.PrimitiveType<'string'>;
+    readonly proposedMitigation: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly status?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace approveResiliencePlan {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a resilience plan as approved for execution by the watatsumi actor.
+     * Transition a draft resilience plan to approved status for execution.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: approveResiliencePlan.Params,
@@ -132,29 +148,31 @@ export namespace approveResiliencePlan {
 }
 
 /**
- * Mark a resilience plan as approved for execution by the watatsumi actor.
+ * Transition a draft resilience plan to approved status for execution.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} [createdTimestamp]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"double">} estimatedCostUsd
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} planTitle
- * @param {ActionParam.PrimitiveType<"string">} targetChokepoint
+ * @param {ActionParam.PrimitiveType<"string">} proposedMitigation
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [status]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface approveResiliencePlan extends ActionDefinition<approveResiliencePlan.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'approveResiliencePlan';
-    description: 'Mark a resilience plan as approved for execution by the watatsumi actor.';
+    description: 'Transition a draft resilience plan to approved status for execution.';
     displayName: 'Approve Resilience Plan';
     modifiedEntities: {
       ResiliencePlan: {

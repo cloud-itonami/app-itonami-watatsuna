@@ -17,36 +17,38 @@ import type {
 
 export namespace ResiliencePlan {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'createdTimestamp'
     | 'egressPermitted'
     | 'entityId'
     | 'estimatedCostUsd'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isApproved'
+    | 'ontologyVerificationState'
     | 'planTitle'
-    | 'targetChokepoint'
+    | 'proposedMitigation'
+    | 'repositoryAnchorId'
+    | 'status'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly childPlans: ChokepointAssessment.ObjectSet;
+    readonly childRecords: ChokepointAssessment.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CreatedTimestamp'
+     *   display name: 'CreatedAt'
      */
-    readonly createdTimestamp: $PropType['timestamp'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -80,9 +82,9 @@ export namespace ResiliencePlan {
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +94,21 @@ export namespace ResiliencePlan {
     /**
      *   property status: active
      *
-     *   display name: 'TargetChokepoint'
+     *   display name: 'ProposedMitigation'
      */
-    readonly targetChokepoint: $PropType['string'] | undefined;
+    readonly proposedMitigation: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Status'
+     */
+    readonly status: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface ResiliencePlan extends $ObjectTypeDefinition {
     strictProps: ResiliencePlan.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ResiliencePlan';
-    description: 'A proposed plan to improve network robustness — adding diverse routes, pre-staging repair ships, or accelerating restoration.';
+    description: 'A proposed mitigation or hardening plan for a cable system or chokepoint to improve network survivability.';
     displayName: 'Resilience Plan';
     icon: {
       type: 'blueprint';
@@ -146,13 +160,13 @@ export interface ResiliencePlan extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      childPlans: $ObjectMetadata.Link<ChokepointAssessment, true>;
+      childRecords: $ObjectMetadata.Link<ChokepointAssessment, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,15 +175,15 @@ export interface ResiliencePlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CreatedTimestamp'
+       *   display name: 'CreatedAt'
        */
-      createdTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,9 +217,9 @@ export interface ResiliencePlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'OntologyVerificationState'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +229,21 @@ export interface ResiliencePlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TargetChokepoint'
+       *   display name: 'ProposedMitigation'
        */
-      targetChokepoint: $PropertyDef<'string', 'nullable', 'single'>;
+      proposedMitigation: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Status'
+       */
+      status: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

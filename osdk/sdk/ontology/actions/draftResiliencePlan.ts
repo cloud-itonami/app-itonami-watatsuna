@@ -11,16 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace draftResiliencePlan {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
-    };
-    createdTimestamp: {
-      displayName: 'CreatedTimestamp';
-      multiplicity: false;
-      nullable: true;
       type: 'timestamp';
     };
     egressPermitted: {
@@ -53,11 +53,11 @@ export namespace draftResiliencePlan {
       nullable: false;
       type: 'string';
     };
-    isApproved: {
-      displayName: 'IsApproved';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     planTitle: {
       displayName: 'PlanTitle';
@@ -65,10 +65,22 @@ export namespace draftResiliencePlan {
       nullable: false;
       type: 'string';
     };
-    targetChokepoint: {
-      displayName: 'TargetChokepoint';
+    proposedMitigation: {
+      displayName: 'ProposedMitigation';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    status: {
+      displayName: 'Status';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,12 +98,12 @@ export namespace draftResiliencePlan {
   };
 
   /**
-   * Generate a proposed resilience plan targeting a specific chokepoint assessment.
+   * Create a new draft resilience plan targeting a specific chokepoint assessment.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly createdTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -103,11 +115,15 @@ export namespace draftResiliencePlan {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly planTitle: ActionParam.PrimitiveType<'string'>;
 
-    readonly targetChokepoint: ActionParam.PrimitiveType<'string'>;
+    readonly proposedMitigation: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly status?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace draftResiliencePlan {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Generate a proposed resilience plan targeting a specific chokepoint assessment.
+     * Create a new draft resilience plan targeting a specific chokepoint assessment.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: draftResiliencePlan.Params,
@@ -132,29 +148,31 @@ export namespace draftResiliencePlan {
 }
 
 /**
- * Generate a proposed resilience plan targeting a specific chokepoint assessment.
+ * Create a new draft resilience plan targeting a specific chokepoint assessment.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} [createdTimestamp]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"double">} estimatedCostUsd
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} planTitle
- * @param {ActionParam.PrimitiveType<"string">} targetChokepoint
+ * @param {ActionParam.PrimitiveType<"string">} proposedMitigation
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [status]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface draftResiliencePlan extends ActionDefinition<draftResiliencePlan.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'draftResiliencePlan';
-    description: 'Generate a proposed resilience plan targeting a specific chokepoint assessment.';
+    description: 'Create a new draft resilience plan targeting a specific chokepoint assessment.';
     displayName: 'Draft Resilience Plan';
     modifiedEntities: {
       ResiliencePlan: {

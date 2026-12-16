@@ -17,30 +17,45 @@ import type {
 
 export namespace FaultBulletin {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'detectedAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'estimatedRestorationDays'
+    | 'estimatedRepairHours'
     | 'executionMode'
     | 'faultType'
     | 'governanceStatus'
-    | 'isConfirmed'
-    | 'reportedTimestamp'
+    | 'isResolved'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'severityLevel'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly childFaults: CableSegment.ObjectSet;
+    readonly childRecords: CableSegment.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DetectedAt'
+     */
+    readonly detectedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -56,9 +71,9 @@ export namespace FaultBulletin {
     /**
      *   property status: active
      *
-     *   display name: 'EstimatedRestorationDays'
+     *   display name: 'EstimatedRepairHours'
      */
-    readonly estimatedRestorationDays: $PropType['integer'] | undefined;
+    readonly estimatedRepairHours: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +95,27 @@ export namespace FaultBulletin {
     /**
      *   property status: active
      *
-     *   display name: 'IsConfirmed'
+     *   display name: 'IsResolved'
      */
-    readonly isConfirmed: $PropType['boolean'] | undefined;
+    readonly isResolved: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReportedTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reportedTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'SeverityLevel'
      */
-    readonly severityLevel: $PropType['integer'] | undefined;
+    readonly severityLevel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface FaultBulletin extends $ObjectTypeDefinition {
     strictProps: FaultBulletin.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FaultBulletin';
-    description: 'An observed or reported fault event on a submarine cable segment, including severity and estimated restoration time.';
+    description: 'A reported fault or outage event on a cable segment, tracked from detection through repair.';
     displayName: 'Fault Bulletin';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface FaultBulletin extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      childFaults: $ObjectMetadata.Link<CableSegment, true>;
+      childRecords: $ObjectMetadata.Link<CableSegment, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +182,21 @@ export interface FaultBulletin extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DetectedAt'
+       */
+      detectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,9 +212,9 @@ export interface FaultBulletin extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EstimatedRestorationDays'
+       *   display name: 'EstimatedRepairHours'
        */
-      estimatedRestorationDays: $PropertyDef<'integer', 'nullable', 'single'>;
+      estimatedRepairHours: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +236,27 @@ export interface FaultBulletin extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsConfirmed'
+       *   display name: 'IsResolved'
        */
-      isConfirmed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isResolved: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReportedTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      reportedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'SeverityLevel'
        */
-      severityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      severityLevel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerCableSystem {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     commissionYear: {
       displayName: 'CommissionYear';
       multiplicity: false;
@@ -59,16 +65,28 @@ export namespace registerCableSystem {
       nullable: true;
       type: 'boolean';
     };
-    lastSurveyTimestamp: {
-      displayName: 'LastSurveyTimestamp';
+    lastUpdated: {
+      displayName: 'LastUpdated';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     operatorEntity: {
       displayName: 'OperatorEntity';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     systemName: {
@@ -92,9 +110,11 @@ export namespace registerCableSystem {
   };
 
   /**
-   * Create a new cable system record from ingested Telegeography or consortium data.
+   * Create a new cable system record with operator, capacity, and commissioning details.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly commissionYear: ActionParam.PrimitiveType<'integer'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -111,9 +131,13 @@ export namespace registerCableSystem {
 
     readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastSurveyTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastUpdated?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly operatorEntity: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly systemName: ActionParam.PrimitiveType<'string'>;
 
@@ -125,7 +149,7 @@ export namespace registerCableSystem {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create a new cable system record from ingested Telegeography or consortium data.
+     * Create a new cable system record with operator, capacity, and commissioning details.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerCableSystem.Params,
@@ -140,12 +164,13 @@ export namespace registerCableSystem {
 }
 
 /**
- * Create a new cable system record from ingested Telegeography or consortium data.
+ * Create a new cable system record with operator, capacity, and commissioning details.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"integer">} commissionYear
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"double">} [designCapacityGbps]
@@ -154,8 +179,10 @@ export namespace registerCableSystem {
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastSurveyTimestamp]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdated]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} operatorEntity
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} systemName
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +190,7 @@ export namespace registerCableSystem {
 export interface registerCableSystem extends ActionDefinition<registerCableSystem.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerCableSystem';
-    description: 'Create a new cable system record from ingested Telegeography or consortium data.';
+    description: 'Create a new cable system record with operator, capacity, and commissioning details.';
     displayName: 'Register Cable System';
     modifiedEntities: {
       CableSystem: {
