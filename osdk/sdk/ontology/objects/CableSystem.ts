@@ -3,6 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CableSegment } from './CableSegment.js';
 import type { ChokepointAssessment } from './ChokepointAssessment.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,6 +20,7 @@ import type {
 
 export namespace CableSystem {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'commissionYear'
     | 'createdAt'
     | 'designCapacityGbps'
@@ -26,18 +29,28 @@ export namespace CableSystem {
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'lastSurveyTimestamp'
+    | 'lastUpdated'
+    | 'ontologyVerificationState'
     | 'operatorEntity'
+    | 'repositoryAnchorId'
     | 'systemName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly childSegments: CableSegment.ObjectSet;
-    readonly parentSystem: $SingleLinkAccessor<ChokepointAssessment>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly childRecords: CableSegment.ObjectSet;
+    readonly parentRecord: $SingleLinkAccessor<ChokepointAssessment>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -89,15 +102,27 @@ export namespace CableSystem {
     /**
      *   property status: active
      *
-     *   display name: 'LastSurveyTimestamp'
+     *   display name: 'LastUpdated'
      */
-    readonly lastSurveyTimestamp: $PropType['timestamp'] | undefined;
+    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'OperatorEntity'
      */
     readonly operatorEntity: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +171,7 @@ export interface CableSystem extends $ObjectTypeDefinition {
     strictProps: CableSystem.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CableSystem';
-    description: 'A submarine cable system comprising one or more segments connecting landing stations across jurisdictions.';
+    description: 'A submarine cable system comprising one or more segments connecting landing stations across oceanic routes.';
     displayName: 'Cable System';
     icon: {
       type: 'blueprint';
@@ -155,19 +180,27 @@ export interface CableSystem extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      childSegments: $ObjectMetadata.Link<CableSegment, true>;
-      parentSystem: $ObjectMetadata.Link<ChokepointAssessment, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      childRecords: $ObjectMetadata.Link<CableSegment, true>;
+      parentRecord: $ObjectMetadata.Link<ChokepointAssessment, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,15 +252,27 @@ export interface CableSystem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastSurveyTimestamp'
+       *   display name: 'LastUpdated'
        */
-      lastSurveyTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'OperatorEntity'
        */
       operatorEntity: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

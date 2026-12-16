@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-watatsuna
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.watatsunacablenetwork.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-watatsuna")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 5352)
+    (:md/sha256 "7334dc6a2e4bccb4023958d216bcebe5270fde80e9b43a54df392c997de428e9"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 9176)
+    (:md/sha256 "a309b5eceb3a87bc34bf8dd37e49e64ef5b7eb9b3ab088e8996df8899ad4c09f"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "wasm/README.md")
+    (:md/role :readme)
+    (:md/bytes 2761)
+    (:md/sha256 "35eff6307707772aa8d1909425a39be09e64f46256d0ea451a3f7ccc27548ffd"))
+
+)

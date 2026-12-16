@@ -18,8 +18,9 @@ import type {
 
 export namespace ChokepointAssessment {
   export type PropertyKeys =
-    | 'assessmentTimestamp'
+    | 'assessmentDate'
     | 'cableCount'
+    | 'canonicalTargetId'
     | 'chokepointName'
     | 'createdAt'
     | 'egressPermitted'
@@ -27,28 +28,36 @@ export namespace ChokepointAssessment {
     | 'executionMode'
     | 'fragilityScore'
     | 'governanceStatus'
-    | 'totalCapacityGbps'
+    | 'ontologyVerificationState'
+    | 'redundancyRatio'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly childAssessments: CableSystem.ObjectSet;
-    readonly parentAssessment: $SingleLinkAccessor<ResiliencePlan>;
+    readonly childRecords: CableSystem.ObjectSet;
+    readonly parentRecord: $SingleLinkAccessor<ResiliencePlan>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssessmentTimestamp'
+     *   display name: 'AssessmentDate'
      */
-    readonly assessmentTimestamp: $PropType['timestamp'] | undefined;
+    readonly assessmentDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CableCount'
      */
     readonly cableCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,9 +103,21 @@ export namespace ChokepointAssessment {
     /**
      *   property status: active
      *
-     *   display name: 'TotalCapacityGbps'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly totalCapacityGbps: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RedundancyRatio'
+     */
+    readonly redundancyRatio: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +160,7 @@ export interface ChokepointAssessment extends $ObjectTypeDefinition {
     strictProps: ChokepointAssessment.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ChokepointAssessment';
-    description: "An analytical assessment of a maritime chokepoint's fragility based on cable concentration, fault history, and geopolitical exposure.";
+    description: "An analytical evaluation of a maritime chokepoint's fragility based on cable concentration and redundancy.";
     displayName: 'Chokepoint Assessment';
     icon: {
       type: 'blueprint';
@@ -148,14 +169,14 @@ export interface ChokepointAssessment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      childAssessments: $ObjectMetadata.Link<CableSystem, true>;
-      parentAssessment: $ObjectMetadata.Link<ResiliencePlan, false>;
+      childRecords: $ObjectMetadata.Link<CableSystem, true>;
+      parentRecord: $ObjectMetadata.Link<ResiliencePlan, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,15 +185,21 @@ export interface ChokepointAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AssessmentTimestamp'
+       *   display name: 'AssessmentDate'
        */
-      assessmentTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      assessmentDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CableCount'
        */
       cableCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,9 +245,21 @@ export interface ChokepointAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TotalCapacityGbps'
+       *   display name: 'OntologyVerificationState'
        */
-      totalCapacityGbps: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RedundancyRatio'
+       */
+      redundancyRatio: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -19,26 +19,35 @@ import type {
 
 export namespace CableSegment {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'fiberPairs'
     | 'governanceStatus'
-    | 'isChokepoint'
-    | 'lastRepairTimestamp'
-    | 'repairCount'
+    | 'installYear'
+    | 'isSpared'
+    | 'lastSurveyDate'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'segmentLengthKm'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly childStations: LandingStation.ObjectSet;
-    readonly parentSegment: $SingleLinkAccessor<FaultBulletin>;
-    readonly parentSystem: $SingleLinkAccessor<CableSystem>;
+    readonly childRecords: LandingStation.ObjectSet;
+    readonly parentRecord: $SingleLinkAccessor<CableSystem>;
+    readonly parentRecordRef3: $SingleLinkAccessor<FaultBulletin>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -78,21 +87,33 @@ export namespace CableSegment {
     /**
      *   property status: active
      *
-     *   display name: 'IsChokepoint'
+     *   display name: 'InstallYear'
      */
-    readonly isChokepoint: $PropType['boolean'] | undefined;
+    readonly installYear: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastRepairTimestamp'
+     *   display name: 'IsSpared'
      */
-    readonly lastRepairTimestamp: $PropType['timestamp'] | undefined;
+    readonly isSpared: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RepairCount'
+     *   display name: 'LastSurveyDate'
      */
-    readonly repairCount: $PropType['integer'] | undefined;
+    readonly lastSurveyDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +162,7 @@ export interface CableSegment extends $ObjectTypeDefinition {
     strictProps: CableSegment.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CableSegment';
-    description: 'A single physical span of submarine fiber between two landing stations within a cable system.';
+    description: 'An individual physical span of submarine cable between two landing stations or intermediate repeaters.';
     displayName: 'Cable Segment';
     icon: {
       type: 'blueprint';
@@ -150,20 +171,26 @@ export interface CableSegment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      childStations: $ObjectMetadata.Link<LandingStation, true>;
-      parentSegment: $ObjectMetadata.Link<FaultBulletin, false>;
-      parentSystem: $ObjectMetadata.Link<CableSystem, false>;
+      childRecords: $ObjectMetadata.Link<LandingStation, true>;
+      parentRecord: $ObjectMetadata.Link<CableSystem, false>;
+      parentRecordRef3: $ObjectMetadata.Link<FaultBulletin, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +230,33 @@ export interface CableSegment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsChokepoint'
+       *   display name: 'InstallYear'
        */
-      isChokepoint: $PropertyDef<'boolean', 'nullable', 'single'>;
+      installYear: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastRepairTimestamp'
+       *   display name: 'IsSpared'
        */
-      lastRepairTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isSpared: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RepairCount'
+       *   display name: 'LastSurveyDate'
        */
-      repairCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      lastSurveyDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -17,7 +17,8 @@ import type {
 
 export namespace LandingStation {
   export type PropertyKeys =
-    | 'commissionTimestamp'
+    | 'canonicalTargetId'
+    | 'commissionDate'
     | 'countryCode'
     | 'createdAt'
     | 'egressPermitted'
@@ -27,21 +28,29 @@ export namespace LandingStation {
     | 'isRedundant'
     | 'latitude'
     | 'longitude'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'stationName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentSegment: $SingleLinkAccessor<CableSegment>;
+    readonly parentRecord: $SingleLinkAccessor<CableSegment>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CommissionTimestamp'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly commissionTimestamp: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CommissionDate'
+     */
+    readonly commissionDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -99,6 +108,18 @@ export namespace LandingStation {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'StationName'
      */
     readonly stationName: $PropType['string'] | undefined;
@@ -153,13 +174,13 @@ export interface LandingStation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentSegment: $ObjectMetadata.Link<CableSegment, false>;
+      parentRecord: $ObjectMetadata.Link<CableSegment, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,9 +189,15 @@ export interface LandingStation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CommissionTimestamp'
+       *   display name: 'CanonicalTargetId'
        */
-      commissionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CommissionDate'
+       */
+      commissionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,6 +252,18 @@ export interface LandingStation extends $ObjectTypeDefinition {
        *   display name: 'Longitude'
        */
       longitude: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

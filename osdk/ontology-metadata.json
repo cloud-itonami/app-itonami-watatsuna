@@ -2,7 +2,7 @@
   "actionTypes": {
     "approve-resilience-plan": {
       "apiName": "approve-resilience-plan",
-      "description": "Mark a resilience plan as approved for execution by the watatsumi actor.",
+      "description": "Transition a draft resilience plan to approved status for execution.",
       "displayName": "Approve Resilience Plan",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -18,15 +27,6 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "createdTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedTimestamp",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -118,12 +118,12 @@
             }
           }
         },
-        "isApproved": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsApproved",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -136,13 +136,31 @@
           "required": true,
           "typeClasses": []
         },
-        "targetChokepoint": {
+        "proposedMitigation": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TargetChokepoint",
+          "displayName": "ProposedMitigation",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "status": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Status",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -169,7 +187,7 @@
     },
     "compute-chokepoint-fragility": {
       "apiName": "compute-chokepoint-fragility",
-      "description": "Recompute the fragility score for a maritime chokepoint based on current cable concentration and fault history.",
+      "description": "Recalculate the fragility score for a chokepoint based on current cable concentration and redundancy data.",
       "displayName": "Compute Chokepoint Fragility",
       "operations": [
         {
@@ -178,12 +196,12 @@
         }
       ],
       "parameters": {
-        "assessmentTimestamp": {
+        "assessmentDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "AssessmentTimestamp",
+          "displayName": "AssessmentDate",
           "required": false,
           "typeClasses": []
         },
@@ -194,6 +212,15 @@
           "description": "",
           "displayName": "CableCount",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "chokepointName": {
@@ -303,12 +330,30 @@
             }
           }
         },
-        "totalCapacityGbps": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "redundancyRatio": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "TotalCapacityGbps",
+          "displayName": "RedundancyRatio",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -336,7 +381,7 @@
     },
     "draft-resilience-plan": {
       "apiName": "draft-resilience-plan",
-      "description": "Generate a proposed resilience plan targeting a specific chokepoint assessment.",
+      "description": "Create a new draft resilience plan targeting a specific chokepoint assessment.",
       "displayName": "Draft Resilience Plan",
       "operations": [
         {
@@ -345,6 +390,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -352,15 +406,6 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "createdTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedTimestamp",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -452,12 +497,12 @@
             }
           }
         },
-        "isApproved": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsApproved",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -470,13 +515,31 @@
           "required": true,
           "typeClasses": []
         },
-        "targetChokepoint": {
+        "proposedMitigation": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TargetChokepoint",
+          "displayName": "ProposedMitigation",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "status": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Status",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -503,7 +566,7 @@
     },
     "flag-segment-fault": {
       "apiName": "flag-segment-fault",
-      "description": "Record a new fault bulletin against a cable segment based on observed or reported outage data.",
+      "description": "Record a newly detected fault on a cable segment with type, severity, and detection timestamp.",
       "displayName": "Flag Segment Fault",
       "operations": [
         {
@@ -512,12 +575,30 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "detectedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DetectedAt",
           "required": true,
           "typeClasses": []
         },
@@ -539,12 +620,12 @@
           "required": true,
           "typeClasses": []
         },
-        "estimatedRestorationDays": {
+        "estimatedRepairHours": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "EstimatedRestorationDays",
+          "displayName": "EstimatedRepairHours",
           "required": true,
           "typeClasses": []
         },
@@ -619,31 +700,40 @@
             }
           }
         },
-        "isConfirmed": {
+        "isResolved": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsConfirmed",
+          "displayName": "IsResolved",
           "required": false,
           "typeClasses": []
         },
-        "reportedTimestamp": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ReportedTimestamp",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
         "severityLevel": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
           "displayName": "SeverityLevel",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -670,7 +760,7 @@
     },
     "register-cable-system": {
       "apiName": "register-cable-system",
-      "description": "Create a new cable system record from ingested Telegeography or consortium data.",
+      "description": "Create a new cable system record with operator, capacity, and commissioning details.",
       "displayName": "Register Cable System",
       "operations": [
         {
@@ -679,6 +769,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "commissionYear": {
           "dataType": {
             "type": "integer"
@@ -795,12 +894,21 @@
           "required": false,
           "typeClasses": []
         },
-        "lastSurveyTimestamp": {
+        "lastUpdated": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastSurveyTimestamp",
+          "displayName": "LastUpdated",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -811,6 +919,15 @@
           "description": "",
           "displayName": "OperatorEntity",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "systemName": {
@@ -847,117 +964,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-watatsuna under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CableSegment": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -966,28 +1075,28 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentSystem",
+          "apiName": "parentRecord",
           "cardinality": "ONE",
-          "displayName": "parentSystem",
+          "displayName": "parentRecord",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.CableSystem.has-cable-segment.CableSegment",
           "objectTypeApiName": "CableSystem",
           "status": "ACTIVE"
         },
         {
-          "apiName": "childStations",
+          "apiName": "childRecords",
           "cardinality": "MANY",
-          "displayName": "childStations",
+          "displayName": "childRecords",
           "linkTypeRid": "ri.CableSegment.terminates-at-station.LandingStation",
           "objectTypeApiName": "LandingStation",
           "status": "ACTIVE"
         },
         {
-          "apiName": "parentSegment",
+          "apiName": "parentRecordRef3",
           "cardinality": "ONE",
-          "displayName": "parentSegment",
+          "displayName": "parentRecordRef3",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FaultBulletin.reports-fault-on.CableSegment",
+          "linkTypeRid": "ri.FaultBulletin.reports-fault-on-segment.CableSegment",
           "objectTypeApiName": "FaultBulletin",
           "status": "ACTIVE"
         }
@@ -996,7 +1105,7 @@
         "aliases": [],
         "apiName": "CableSegment",
         "datasources": [],
-        "description": "A single physical span of submarine fiber between two landing stations within a cable system.",
+        "description": "An individual physical span of submarine cable between two landing stations or intermediate repeaters.",
         "displayName": "Cable Segment",
         "icon": {
           "color": "#2D72D2",
@@ -1006,6 +1115,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CableSegment.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1078,36 +1199,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isChokepoint": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsChokepoint",
-            "rid": "ri.CableSegment.isChokepoint",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastRepairTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastRepairTimestamp",
-            "rid": "ri.CableSegment.lastRepairTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "repairCount": {
+          "installYear": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "RepairCount",
-            "rid": "ri.CableSegment.repairCount",
+            "displayName": "InstallYear",
+            "rid": "ri.CableSegment.installYear",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isSpared": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsSpared",
+            "rid": "ri.CableSegment.isSpared",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastSurveyDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastSurveyDate",
+            "rid": "ri.CableSegment.lastSurveyDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CableSegment.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CableSegment.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1160,7 +1305,7 @@
     "CableSystem": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1169,20 +1314,38 @@
       },
       "linkTypes": [
         {
-          "apiName": "childSegments",
+          "apiName": "childRecords",
           "cardinality": "MANY",
-          "displayName": "childSegments",
+          "displayName": "childRecords",
           "linkTypeRid": "ri.CableSystem.has-cable-segment.CableSegment",
           "objectTypeApiName": "CableSegment",
           "status": "ACTIVE"
         },
         {
-          "apiName": "parentSystem",
+          "apiName": "parentRecord",
           "cardinality": "ONE",
-          "displayName": "parentSystem",
+          "displayName": "parentRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ChokepointAssessment.assesses-chokepoint.CableSystem",
+          "linkTypeRid": "ri.ChokepointAssessment.evaluates-chokepoint.CableSystem",
           "objectTypeApiName": "ChokepointAssessment",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.watatsuna-cable-network-to-repository-anchor.CableSystem",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.watatsuna-cable-network-to-canonical-parent.CableSystem",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1190,7 +1353,7 @@
         "aliases": [],
         "apiName": "CableSystem",
         "datasources": [],
-        "description": "A submarine cable system comprising one or more segments connecting landing stations across jurisdictions.",
+        "description": "A submarine cable system comprising one or more segments connecting landing stations across oceanic routes.",
         "displayName": "Cable System",
         "icon": {
           "color": "#2D72D2",
@@ -1200,6 +1363,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CableSystem.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "commissionYear": {
             "dataType": {
               "type": "integer"
@@ -1296,12 +1471,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastSurveyTimestamp": {
+          "lastUpdated": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastSurveyTimestamp",
-            "rid": "ri.CableSystem.lastSurveyTimestamp",
+            "displayName": "LastUpdated",
+            "rid": "ri.CableSystem.lastUpdated",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CableSystem.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1314,6 +1501,18 @@
             },
             "displayName": "OperatorEntity",
             "rid": "ri.CableSystem.operatorEntity",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CableSystem.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1366,7 +1565,7 @@
     "ChokepointAssessment": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1375,17 +1574,17 @@
       },
       "linkTypes": [
         {
-          "apiName": "childAssessments",
+          "apiName": "childRecords",
           "cardinality": "MANY",
-          "displayName": "childAssessments",
-          "linkTypeRid": "ri.ChokepointAssessment.assesses-chokepoint.CableSystem",
+          "displayName": "childRecords",
+          "linkTypeRid": "ri.ChokepointAssessment.evaluates-chokepoint.CableSystem",
           "objectTypeApiName": "CableSystem",
           "status": "ACTIVE"
         },
         {
-          "apiName": "parentAssessment",
+          "apiName": "parentRecord",
           "cardinality": "ONE",
-          "displayName": "parentAssessment",
+          "displayName": "parentRecord",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.ResiliencePlan.addresses-chokepoint.ChokepointAssessment",
           "objectTypeApiName": "ResiliencePlan",
@@ -1396,7 +1595,7 @@
         "aliases": [],
         "apiName": "ChokepointAssessment",
         "datasources": [],
-        "description": "An analytical assessment of a maritime chokepoint's fragility based on cable concentration, fault history, and geopolitical exposure.",
+        "description": "An analytical evaluation of a maritime chokepoint's fragility based on cable concentration and redundancy.",
         "displayName": "Chokepoint Assessment",
         "icon": {
           "color": "#2D72D2",
@@ -1406,12 +1605,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "assessmentTimestamp": {
+          "assessmentDate": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "AssessmentTimestamp",
-            "rid": "ri.ChokepointAssessment.assessmentTimestamp",
+            "displayName": "AssessmentDate",
+            "rid": "ri.ChokepointAssessment.assessmentDate",
             "status": {
               "type": "active"
             },
@@ -1424,6 +1623,18 @@
             },
             "displayName": "CableCount",
             "rid": "ri.ChokepointAssessment.cableCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ChokepointAssessment.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1514,12 +1725,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "totalCapacityGbps": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ChokepointAssessment.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "redundancyRatio": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "TotalCapacityGbps",
-            "rid": "ri.ChokepointAssessment.totalCapacityGbps",
+            "displayName": "RedundancyRatio",
+            "rid": "ri.ChokepointAssessment.redundancyRatio",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ChokepointAssessment.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1560,7 +1795,7 @@
     "FaultBulletin": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1569,10 +1804,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "childFaults",
+          "apiName": "childRecords",
           "cardinality": "MANY",
-          "displayName": "childFaults",
-          "linkTypeRid": "ri.FaultBulletin.reports-fault-on.CableSegment",
+          "displayName": "childRecords",
+          "linkTypeRid": "ri.FaultBulletin.reports-fault-on-segment.CableSegment",
           "objectTypeApiName": "CableSegment",
           "status": "ACTIVE"
         }
@@ -1581,7 +1816,7 @@
         "aliases": [],
         "apiName": "FaultBulletin",
         "datasources": [],
-        "description": "An observed or reported fault event on a submarine cable segment, including severity and estimated restoration time.",
+        "description": "A reported fault or outage event on a cable segment, tracked from detection through repair.",
         "displayName": "Fault Bulletin",
         "icon": {
           "color": "#2D72D2",
@@ -1591,12 +1826,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FaultBulletin.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.FaultBulletin.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "detectedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DetectedAt",
+            "rid": "ri.FaultBulletin.detectedAt",
             "status": {
               "type": "active"
             },
@@ -1627,12 +1886,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "estimatedRestorationDays": {
+          "estimatedRepairHours": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "EstimatedRestorationDays",
-            "rid": "ri.FaultBulletin.estimatedRestorationDays",
+            "displayName": "EstimatedRepairHours",
+            "rid": "ri.FaultBulletin.estimatedRepairHours",
             "status": {
               "type": "active"
             },
@@ -1675,24 +1934,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isConfirmed": {
+          "isResolved": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsConfirmed",
-            "rid": "ri.FaultBulletin.isConfirmed",
+            "displayName": "IsResolved",
+            "rid": "ri.FaultBulletin.isResolved",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reportedTimestamp": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ReportedTimestamp",
-            "rid": "ri.FaultBulletin.reportedTimestamp",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FaultBulletin.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FaultBulletin.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1701,7 +1972,7 @@
           },
           "severityLevel": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
             "displayName": "SeverityLevel",
             "rid": "ri.FaultBulletin.severityLevel",
@@ -1745,7 +2016,7 @@
     "LandingStation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1754,9 +2025,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentSegment",
+          "apiName": "parentRecord",
           "cardinality": "ONE",
-          "displayName": "parentSegment",
+          "displayName": "parentRecord",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.CableSegment.terminates-at-station.LandingStation",
           "objectTypeApiName": "CableSegment",
@@ -1777,12 +2048,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "commissionTimestamp": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LandingStation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "commissionDate": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "CommissionTimestamp",
-            "rid": "ri.LandingStation.commissionTimestamp",
+            "displayName": "CommissionDate",
+            "rid": "ri.LandingStation.commissionDate",
             "status": {
               "type": "active"
             },
@@ -1897,6 +2180,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LandingStation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LandingStation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "stationName": {
             "dataType": {
               "type": "string"
@@ -1943,7 +2250,7 @@
     "ResiliencePlan": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1952,9 +2259,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "childPlans",
+          "apiName": "childRecords",
           "cardinality": "MANY",
-          "displayName": "childPlans",
+          "displayName": "childRecords",
           "linkTypeRid": "ri.ResiliencePlan.addresses-chokepoint.ChokepointAssessment",
           "objectTypeApiName": "ChokepointAssessment",
           "status": "ACTIVE"
@@ -1964,7 +2271,7 @@
         "aliases": [],
         "apiName": "ResiliencePlan",
         "datasources": [],
-        "description": "A proposed plan to improve network robustness — adding diverse routes, pre-staging repair ships, or accelerating restoration.",
+        "description": "A proposed mitigation or hardening plan for a cable system or chokepoint to improve network survivability.",
         "displayName": "Resilience Plan",
         "icon": {
           "color": "#2D72D2",
@@ -1974,24 +2281,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.ResiliencePlan.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ResiliencePlan.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "createdTimestamp": {
+          "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "CreatedTimestamp",
-            "rid": "ri.ResiliencePlan.createdTimestamp",
+            "displayName": "CreatedAt",
+            "rid": "ri.ResiliencePlan.createdAt",
             "status": {
               "type": "active"
             },
@@ -2058,12 +2365,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isApproved": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsApproved",
-            "rid": "ri.ResiliencePlan.isApproved",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ResiliencePlan.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2082,12 +2389,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetChokepoint": {
+          "proposedMitigation": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetChokepoint",
-            "rid": "ri.ResiliencePlan.targetChokepoint",
+            "displayName": "ProposedMitigation",
+            "rid": "ri.ResiliencePlan.proposedMitigation",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ResiliencePlan.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "status": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Status",
+            "rid": "ri.ResiliencePlan.status",
             "status": {
               "type": "active"
             },
@@ -2124,54 +2455,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "watatsunaCableNetworkGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "watatsunaCableNetworkGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.watatsuna-cable-network-to-repository-anchor.CableSystem",
+          "objectTypeApiName": "CableSystem",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "watatsunaCableNetworkDomainItems",
+          "cardinality": "MANY",
+          "displayName": "watatsunaCableNetworkDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.watatsuna-cable-network-to-canonical-parent.CableSystem",
+          "objectTypeApiName": "CableSystem",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiWatatsuna",
-    "description": "Ontology for mapping the global submarine-cable network — systems, landing stations, segments, and fault bulletins — to surface chokepoints and fragility for resilience planning.",
-    "displayName": "Watatsuna Submarine-Cable Network Knowledge Graph",
+    "description": "Ontology for mapping the global submarine cable network — systems, landing stations, segments, fault bulletins, chokepoint assessments, and resilience plans — to surface fragility and concentration ri",
+    "displayName": "Watatsuna Submarine Cable Network Knowledge Graph",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-watatsuna-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

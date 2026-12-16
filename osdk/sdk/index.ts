@@ -15,7 +15,9 @@ export {
   CableSystem,
   ChokepointAssessment,
   FaultBulletin,
+  RepositoryAnchor,
   LandingStation,
+  SekaiShushuDomain,
   ResiliencePlan,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
